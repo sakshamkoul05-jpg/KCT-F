@@ -18,7 +18,7 @@ import {
   Pause,
   Play,
   RotateCcw,
-  Youtube,
+  Video,
 } from "lucide-react"
 import { AudioPlayerProvider, useAudioPlayer, type Queue } from "@/components/audio-player"
 import { AlbumPlaceholder } from "@/components/album-placeholder"
@@ -403,7 +403,7 @@ function LearnKashmiriInner({
               className="group flex items-start gap-4 rounded-xl border border-stone/60 bg-white p-6 shadow-soft transition-shadow hover:shadow-elevated"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-chinar text-white">
-                <Youtube className="h-6 w-6" />
+                <Video className="h-6 w-6" />
               </span>
               <span>
                 <span className="block font-display text-xl font-bold leading-snug text-walnut">
