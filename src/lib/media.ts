@@ -150,7 +150,8 @@ export type Publication = {
   title: string
   author?: string
   category: string
-  file: string
+  /** Relative to `public/publications/`; absent when no PDF is available yet. */
+  file?: string
   image: string
 }
 
@@ -162,8 +163,9 @@ export const PUBLICATIONS: Publication[] = [
   { title: "Kashmiri Reader", author: "Dr. Roop Krishen Bhat", category: "Language Learning", file: "reader.pdf", image: BOOK_COVERS.reader },
   { title: "Dictionary of Proverbs", author: "Omkar N Koul", category: "Language Learning", file: "DictionaryProverbs.pdf", image: BOOK_COVERS.proverbs },
   { title: "Modern Kashmiri Grammar", author: "Omkar N. Koul, Kashi Wali", category: "Language Learning", file: "ModernKashmiriGrammar.pdf", image: BOOK_COVERS.grammar },
+  { title: "कश्मीरी स्वयंशिक्षक (Kashmiri Swayamshikshak)", author: "Roop Krishan Bhat · Media Publishers, Delhi", category: "Language Learning", image: BOOK_COVERS.swayamshikshak },
   { title: "Spoken Kashmiri", author: "Omkar N. Koul", category: "Language Learning", file: "SpokenKashmiri.pdf", image: BOOK_COVERS.spoken },
-  { title: "Kashmiri Administrative Terminology", author: "KCT", category: "Scholarly Works", file: "Kashmiri-Admn-Terminology.pdf", image: "/images/publications/c1.jpg" },
+  { title: "Kashmiri Administrative Terminology", author: "KCT", category: "Scholarly Works", file: "Kashmiri-Admn-Terminology.pdf", image: BOOK_COVERS.administrativeTerminology },
   { title: "Kashmiri Bibliography", author: "Omkar N. Koul", category: "Scholarly Works", file: "KashmiriBibliography.pdf", image: BOOK_COVERS.bibliography },
   { title: "Punjabi-Kashmiri Common Vocabulary", author: "KCT", category: "Language Learning", file: "Kash-Pbi-CVocab.pdf", image: "/images/publications/punjabi.jpg" },
   { title: "Communal Harmony in Kashmiri Literature", author: "KCT", category: "Cultural Studies", file: "Communal-Harmony-in-Kmri-lit.pdf", image: "/images/publications/harmony1.jpg" },

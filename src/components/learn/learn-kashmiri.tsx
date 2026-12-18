@@ -18,6 +18,7 @@ import {
   Pause,
   Play,
   RotateCcw,
+  Youtube,
 } from "lucide-react"
 import { AudioPlayerProvider, useAudioPlayer, type Queue } from "@/components/audio-player"
 import { AlbumPlaceholder } from "@/components/album-placeholder"
@@ -97,7 +98,7 @@ function stageQueue(stage: LearningStage, index: number): Queue {
   }
 }
 
-const bookByFile = new Map(PUBLICATIONS.map((p) => [p.file, p]))
+const bookByFile = new Map(PUBLICATIONS.filter((p) => p.file).map((p) => [p.file as string, p]))
 
 /* ─────────────────────────────── page ─────────────────────────────── */
 
@@ -359,6 +360,63 @@ function LearnKashmiriInner({
                 document.getElementById("path")?.scrollIntoView({ behavior: "smooth" })
               }}
             />
+          </div>
+        </div>
+      </section>
+
+      {/* ── YouTube ── */}
+      <section className="border-t border-stone/50 bg-cream py-20">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8">
+          <div className="mb-8">
+            <p className="mb-2 font-accent text-sm font-semibold text-copper">Watch &amp; listen</p>
+            <h2 className="editorial-heading text-4xl text-walnut sm:text-5xl">Learn Kashmiri on YouTube</h2>
+            <p className="mt-3 max-w-2xl text-lg text-walnut/90">
+              Follow the audio course on video, and subscribe to the Kashmir &amp; Kashmiri channel for more lessons.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <a
+              href="https://youtu.be/kklRv2RG_j0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-start gap-4 rounded-xl border border-stone/60 bg-white p-6 shadow-soft transition-shadow hover:shadow-elevated"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-chinar text-white">
+                <Play className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block font-display text-xl font-bold leading-snug text-walnut">
+                  An Audio Course in Kashmiri
+                </span>
+                <span className="mt-1 block text-sm text-walnut/80">
+                  Introduction | An Audio Course in Kashmiri Language — start the course on YouTube.
+                </span>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-chinar group-hover:text-chinar-dark">
+                  Watch on YouTube <ArrowRight className="h-4 w-4" />
+                </span>
+              </span>
+            </a>
+            <a
+              href="https://youtube.com/@kashmirkashmiri2022"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-start gap-4 rounded-xl border border-stone/60 bg-white p-6 shadow-soft transition-shadow hover:shadow-elevated"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-chinar text-white">
+                <Youtube className="h-6 w-6" />
+              </span>
+              <span>
+                <span className="block font-display text-xl font-bold leading-snug text-walnut">
+                  Kashmir &amp; Kashmiri
+                </span>
+                <span className="mt-1 block text-sm text-walnut/80">
+                  Our YouTube channel — @kashmirkashmiri2022 — with Kashmiri language lessons and more.
+                </span>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-chinar group-hover:text-chinar-dark">
+                  Visit the channel <ArrowRight className="h-4 w-4" />
+                </span>
+              </span>
+            </a>
           </div>
         </div>
       </section>

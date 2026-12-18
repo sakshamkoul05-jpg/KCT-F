@@ -85,7 +85,7 @@ export function Library() {
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {books.map((book) => (
                 <article
-                  key={book.file}
+                  key={book.file ?? book.title}
                   className="group flex flex-col overflow-hidden rounded-xl border border-stone/60 bg-white shadow-soft transition-shadow hover:shadow-elevated"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-parchment">
@@ -103,6 +103,7 @@ export function Library() {
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="font-display text-lg font-bold leading-snug text-walnut">{book.title}</h3>
                     {book.author && <p className="mt-1 text-sm text-walnut/80">{book.author}</p>}
+                    {book.file ? (
                     <div className="mt-auto flex gap-2 pt-5">
                       <a
                         href={assetUrl(`/publications/${book.file}`)}
@@ -121,6 +122,9 @@ export function Library() {
                         <Download className="h-4 w-4" /> PDF
                       </a>
                     </div>
+                    ) : (
+                      <p className="mt-auto pt-5 text-sm font-semibold text-walnut/70">PDF coming soon</p>
+                    )}
                   </div>
                 </article>
               ))}
